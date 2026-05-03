@@ -1,0 +1,363 @@
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.nav-controls {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  gap: 15px;
+  padding: 15px 20px;
+  background: rgba(var(--bg-color), 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+  margin: 0 -20px 40px -20px;
+  justify-content: flex-end;
+}
+
+.theme-btn,
+.lang-btn {
+  padding: 10px 22px;
+  cursor: pointer;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.theme-btn {
+  border: none;
+  background-color: var(--accent-color);
+  color: white;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+
+.lang-btn {
+  border: 2px solid var(--accent-color);
+  background-color: transparent;
+  color: var(--text-color);
+
+  &:hover {
+    background-color: var(--accent-color);
+    color: white;
+  }
+}
+
+section {
+  padding: 80px 0; // Большие отступы между секциями для "воздуха"
+  border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+
+  &:last-child {
+    border: none;
+  }
+}
+
+.hero {
+  padding: 100px 0;
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+  }
+
+  &__text {
+    flex: 1;
+    animation: fadeInUp 1s ease-out;
+
+    h1 {
+      font-size: 4.5rem;
+      line-height: 1.1;
+      background: linear-gradient(45deg, var(--accent-color), #8833ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+  }
+
+  &__visual {
+    position: relative;
+    flex-shrink: 0;
+    animation: scaleIn 1.2s ease-out;
+  }
+
+  &__image {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; // Неправильная форма
+    position: relative;
+    z-index: 2;
+    border: 5px solid var(--bg-color);
+  }
+
+  &__blob {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 320px;
+    height: 320px;
+    background: var(--accent-color);
+    filter: blur(40px);
+    opacity: 0.3;
+    z-index: 1;
+    animation: blobMorph 8s infinite alternate;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes blobMorph {
+  0% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+
+  100% {
+    border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
+  }
+}
+
+.about {
+  h2 {
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+    color: var(--text-color);
+  }
+
+  &__content {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--text-color);
+    max-width: 800px;
+    opacity: 0.9;
+  }
+}
+
+.skills-section {
+  h2 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: var(--text-color);
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+  }
+
+  &__item {
+    background-color: var(--card-bg);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+
+    &:hover {
+      background-color: var(--accent-color);
+      color: white;
+    }
+  }
+}
+
+.projects {
+  h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: var(--text-color);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+  }
+}
+
+.project-card {
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(128, 128, 128, 0.1);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border-color: var(--accent-color);
+  }
+
+  h3 {
+    font-size: 1.6rem;
+    color: var(--text-color);
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 1rem;
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-bottom: 25px;
+    flex-grow: 1;
+  }
+
+  &__lang {
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid var(--accent-color);
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+
+    &:hover {
+      background-color: var(--accent-color);
+      color: white;
+    }
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer {
+  margin-top: 100px;
+  padding: 80px 0 40px;
+  border-top: 1px solid rgba(128, 128, 128, 0.1);
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto 60px;
+    gap: 50px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  &__main {
+    flex: 1.5;
+  }
+
+  &__logo {
+    font-size: 2.2rem;
+    color: var(--accent-color);
+    margin: 0 0 15px 0;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+
+  &__text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    color: var(--text-color);
+  }
+
+  &__contact {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    @media (max-width: 768px) {
+      align-items: center;
+    }
+  }
+
+  &__label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+  }
+
+  &__links {
+    display: flex;
+    gap: 25px;
+
+    a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: var(--accent-color);
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  &__bottom {
+    border-top: 1px solid rgba(128, 128, 128, 0.05);
+    padding-top: 30px;
+    text-align: center;
+    font-size: 1rem;
+    opacity: 0.5;
+    color: var(--text-color);
+  }
+}
