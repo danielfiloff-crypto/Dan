@@ -361,3 +361,41 @@ section {
     color: var(--text-color);
   }
 }
+
+@media (max-width:671px) {
+  .hero__container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__text {
+    text-align: center;
+  }
+
+  .skills-section {
+    text-align: center;
+  }
+
+  .skills-section__list {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (max-width:400px) {
+  .hero__text h1 {
+    font-size: 45px;
+  }
+
+  .hero__container {
+    gap: 25px;
+  }
+
+  .about__content {
+    font-size: 18px;
+  }
+
+  .hero {
+    padding: 30px 0;
+  }
+}
